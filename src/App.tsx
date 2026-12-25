@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Stretch } from "./features/stretch/Stretch";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -25,7 +25,7 @@ function readNumber(key: string, fallback: number): number {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [role, setRole] = useState<Role>(() => readString(STORAGE.role, "student") as Role);
   const [sequenceId, setSequenceId] = useState(() =>
     readString(STORAGE.sequence, sequences[0]?.id ?? "morning-wakeup"),
